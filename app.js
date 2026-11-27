@@ -214,32 +214,4 @@ contactForm.reset();
         });
     }
 
-
-    // POPOVER MENU
-    const popoverButton = document.querySelector("#popover-button");
-    const popoverContent = document.querySelector("#popover-content");
-
-    if (popoverButton && popoverContent) {
-
-        popoverButton.addEventListener("click", () => {
-            const isOpen =
-                popoverButton.getAttribute("aria-expanded") === "true";
-
-            popoverButton.setAttribute(
-                "aria-expanded",
-                String(!isOpen)
-            );
-
-            popoverContent.hidden = isOpen;
-        });
-
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape" && !popoverContent.hidden) {
-                popoverContent.hidden = true;
-                popoverButton.setAttribute("aria-expanded", "false");
-                popoverButton.focus();
-            }
-        });
-    }
-
 });
