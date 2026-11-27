@@ -61,3 +61,13 @@ On the Products page, I tested the filters, search and sorting. I also checked t
 I learned more about JavaScript and how it can make a website interactive. I also learned about form validation, saving information in the browser and using buttons and keyboard controls.
 
 ChatGPT helped me when I did not understand something or got stuck. I tested the changes myself and checked that they worked on my website.
+
+## 9. Working on E4
+
+ChatGPT helped me understand the E4 assignment and work with the farm shop API.
+
+The AI was used to implement the product data using the API, displaying customer details and opening hours, as well as handling loading and error messages.
+
+Additionally, I implemented the missing product information, formatting the price in euros, and retrying the request on 429 response from the server.
+
+I tested the product listing, searching, filtering, and sorting in the browser. Additionally, I tested the slow API response and then the product listing after it.

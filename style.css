@@ -313,3 +313,51 @@ footer {
         color: #FFFFFF;
     }
 }
+
+/* E4 PRODUCT LIST */
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    background: transparent;
+}
+
+.product-card {
+    background: #FFFFFF;
+    color: #263238;
+    border: 1px solid #D6D6D6;
+    border-radius: 12px;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.product-card h3 {
+    color: #245B55;
+}
+
+.product-card img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.product-card[hidden] {
+    display: none;
+}
+
+.product-card p {
+    margin: 0.5rem 0;
+}
+
+.product-list[aria-busy="true"] {
+    opacity: 0.6;
+}
+
+#product-status {
+    font-weight: bold;
+    margin-top: 1rem;
+}
+

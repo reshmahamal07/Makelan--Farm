@@ -8,26 +8,24 @@
     <title>Products - Mäkelän Farm Shop</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- JavaScript file -->
     <script src="app.js" defer></script>
-    
 </head>
 
 <body>
 
-   <header>
-    <h1>Welcome to Mäkelän Farm Shop</h1>
-</header>
+    <header>
+        <h1>Welcome to Mäkelän Farm Shop</h1>
+    </header>
 
- <nav>
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="listing.html">Products</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="listing.html">Products</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
     <main>
 
         <p>Discover our selection of fresh produce and farm products.</p>
@@ -77,67 +75,18 @@
 
         <!-- Status message -->
         <p id="product-status" aria-live="polite">
-            Showing 5 of 5 products
+            Loading the menu…
         </p>
 
-        <!-- Product listing -->
-       <section class="product-list">
-
-            <article class="product-card"
-                data-category="fresh"
-                data-price="3.50">
-
-                <h3>Fresh Fruits</h3>
-                <p>Fresh fruits sourced directly from our farm.</p>
-                <p>Price: €3.50</p>
-
-            </article>
-
-            <article class="product-card"
-                data-category="fresh"
-                data-price="4.00">
-
-                <h3>Fresh Vegetables</h3>
-                <p>Seasonal vegetables from our farm.</p>
-                <p>Price: €4.00</p>
-
-            </article>
-
-            <article class="product-card"
-                data-category="farm"
-                data-price="2.50">
-
-                <h3>Farm Dairy Products</h3>
-                <p>High-quality dairy products from our farm.</p>
-                <p>Price: €2.50</p>
-
-            </article>
-
-            <article class="product-card"
-                data-category="farm"
-                data-price="3.00">
-
-                <h3>Fresh Farm Eggs</h3>
-                <p>Fresh eggs from our local farm.</p>
-                <p>Price: €3.00</p>
-
-            </article>
-
-            <article class="product-card"
-                data-category="offers"
-                data-price="5.00">
-
-                <h3>Special Offers</h3>
-                <p>Discover our selected farm products and discounts.</p>
-                <p>Price: €5.00</p>
-
-                        </article>
+        <!-- Products loaded from the API -->
+        <section class="product-list" aria-busy="true">
         </section>
+
     </main>
 
-   <footer>
-    <p>Copyright 2026 Mäkelän Farm Shop</p>
-</footer>
+    <footer>
+        <p>Copyright 2026 Mäkelän Farm Shop</p>
+    </footer>
 
 </body>
 </html>
