@@ -1,6 +1,10 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     const API_URL = "https://vectorsigma.org/briefer/api/v1";
     const CUSTOMER_NUMBER = "1";
+
+    const LISTING_STORAGE_KEY = "makelanFarmListingPreferences";
+    const CONTACT_STORAGE_KEY = "farmContactMessage";
 
     const productList = document.querySelector(".product-list");
     const searchInput = document.querySelector("#product-search");
@@ -12,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let nextCursor = null;
     let activeFilter = "all";
 
+    // Create HTML elements safely
     function createTextElement(tag, text, className = "") {
         const element = document.createElement(tag);
         element.textContent = text ?? "";
@@ -23,6 +28,26 @@ document.addEventListener("DOMContentLoaded", () => {
         return element;
     }
 
+    // Local storage helpers
+    function readStorage(key) {
+        try {
+            const saved = localStorage.getItem(key);
+            return saved ? JSON.parse(saved) : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    // Show product loading and error messages
     function showMessage(message, retryFunction = null) {
         if (!status) return;
 
@@ -41,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return new Promise(resolve => setTimeout(resolve, milliseconds));
     }
 
+    // Fetch API data and retry when the server returns 429
     async function fetchJSON(url) {
         const maximumAttempts = 3;
 
@@ -51,6 +77,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 const retryHeader = response.headers.get("Retry-After");
                 let delaySeconds = Number(retryHeader);
 
+                if (retryHeader && !Number.isFinite(delaySeconds)) {
+                    const retryDate = Date.parse(retryHeader);
+
+                    if (Number.isFinite(retryDate)) {
+                        delaySeconds = Math.max(
+                            0,
+                            (retryDate - Date.now()) / 1000
+                        );
+                    }
+                }
+
                 if (!retryHeader || !Number.isFinite(delaySeconds)) {
                     delaySeconds = 3;
                 }
@@ -58,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 delaySeconds = Math.max(0, delaySeconds);
 
                 showMessage(
-                    `The server is busy. Trying again in ${delaySeconds} seconds...`
+                    `The server is busy. Trying again in ${Math.ceil(delaySeconds)} seconds...`
                 );
 
                 await wait(delaySeconds * 1000);
@@ -82,6 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
         throw error;
     }
 
+    // Load farm customer information
     async function loadCustomerDetails() {
         let customerDetails = document.querySelector("#customer-details");
 
@@ -93,6 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (main) {
                 main.insertBefore(customerDetails, main.firstChild);
+            } else {
+                return;
             }
         }
 
@@ -179,6 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Determine the product filter category
     function getProductCategory(product) {
         const labels = Array.isArray(product.labels) ? product.labels : [];
 
@@ -200,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return "all";
     }
 
+    // Create an individual product card
     function createProductCard(product) {
         const article = document.createElement("article");
         article.className = "product-card";
@@ -280,6 +322,51 @@ document.addEventListener("DOMContentLoaded", () => {
         return article;
     }
 
+    // Save current listing preferences
+    function saveListingPreferences() {
+        writeStorage(LISTING_STORAGE_KEY, {
+            search: searchInput ? searchInput.value : "",
+            filter: activeFilter,
+            sort: sortSelect ? sortSelect.value : "name-asc"
+        });
+    }
+
+    // Restore listing preferences
+    function restoreListingPreferences() {
+        const saved = readStorage(LISTING_STORAGE_KEY);
+
+        if (!saved) return;
+
+        if (searchInput && typeof saved.search === "string") {
+            searchInput.value = saved.search;
+        }
+
+        const allowedFilters = ["all", "fresh", "farm", "offers"];
+
+        if (allowedFilters.includes(saved.filter)) {
+            activeFilter = saved.filter;
+        }
+
+        const allowedSorts = [
+            "name-asc",
+            "name-desc",
+            "price-asc",
+            "price-desc"
+        ];
+
+        if (sortSelect && allowedSorts.includes(saved.sort)) {
+            sortSelect.value = saved.sort;
+        }
+
+        filterButtons.forEach(button => {
+            button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.filter === activeFilter)
+            );
+        });
+    }
+
+    // Filter, search and sort products
     function updateProducts() {
         if (!productList) return;
 
@@ -366,19 +453,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 `Showing ${visibleProducts.length} of ${products.length} products.`
             );
         }
+
+        saveListingPreferences();
     }
 
+    // Build the API URL, including a pagination cursor when available
     function getItemsUrl(cursor = null) {
-    const url = new URL(`${API_URL}/items`);
-    url.searchParams.set("customer", CUSTOMER_NUMBER);
+        const url = new URL(`${API_URL}/items`);
+        url.searchParams.set("customer", CUSTOMER_NUMBER);
 
-    if (cursor !== null && cursor !== undefined) {
-        url.searchParams.set("cursor", cursor);
+        if (cursor !== null && cursor !== undefined) {
+            url.searchParams.set("cursor", cursor);
+        }
+
+        return url.toString();
     }
 
-    return url.toString();
-}
-
+    // Load products from the API
     async function loadProducts(loadMore = false) {
         if (!productList || !status) return;
 
@@ -419,6 +510,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Create the Show More button
     function setupLoadMoreButton() {
         if (!productList) return;
 
@@ -450,7 +542,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    if (productList && status) {
+    // Set up the product listing page
+    function setupProductListing() {
+        if (!productList || !status) return;
+
+        restoreListingPreferences();
         setupLoadMoreButton();
 
         if (searchInput) {
@@ -479,4 +575,142 @@ document.addEventListener("DOMContentLoaded", () => {
         loadProducts();
         loadCustomerDetails();
     }
+
+    // Set up contact form validation and saving
+    function setupContactForm() {
+        const contactForm = document.querySelector("#contact-form");
+
+        if (!contactForm) return;
+
+        const nameInput = document.querySelector("#contact-name");
+        const emailInput = document.querySelector("#contact-email");
+        const messageInput = document.querySelector("#contact-message");
+
+        const nameError = document.querySelector("#name-error");
+        const emailError = document.querySelector("#email-error");
+        const messageError = document.querySelector("#message-error");
+
+        const formStatus = document.querySelector("#form-status");
+        const savedMessage = document.querySelector("#saved-message");
+
+        if (
+            !nameInput ||
+            !emailInput ||
+            !messageInput ||
+            !nameError ||
+            !emailError ||
+            !messageError ||
+            !formStatus ||
+            !savedMessage
+        ) {
+            return;
+        }
+
+        const fields = [
+            {
+                input: nameInput,
+                error: nameError,
+                message: "Please enter your name."
+            },
+            {
+                input: emailInput,
+                error: emailError,
+                message: "Please enter a valid email address."
+            },
+            {
+                input: messageInput,
+                error: messageError,
+                message: "Please enter your message."
+            }
+        ];
+
+        // Clear an error when the user edits its field
+        fields.forEach(field => {
+            field.input.addEventListener("input", () => {
+                field.error.textContent = "";
+                field.input.removeAttribute("aria-invalid");
+            });
+        });
+
+        // Restore a previously saved message
+        const savedContact = readStorage(CONTACT_STORAGE_KEY);
+
+        if (
+            savedContact &&
+            savedContact.name &&
+            savedContact.email &&
+            savedContact.message
+        ) {
+            savedMessage.textContent =
+                "A message was previously saved in this browser.";
+        }
+
+        contactForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            let firstInvalid = null;
+
+            fields.forEach(field => {
+                field.error.textContent = "";
+                field.input.removeAttribute("aria-invalid");
+
+                if (
+                    !field.input.value.trim() ||
+                    !field.input.validity.valid
+                ) {
+                    field.error.textContent = field.message;
+                    field.input.setAttribute("aria-invalid", "true");
+
+                    if (!firstInvalid) {
+                        firstInvalid = field.input;
+                    }
+                }
+            });
+
+            if (firstInvalid) {
+                formStatus.textContent =
+                    "Please correct the errors in the form.";
+
+                savedMessage.textContent = "";
+                firstInvalid.focus();
+                return;
+            }
+
+            const messageData = {
+                name: nameInput.value.trim(),
+                email: emailInput.value.trim(),
+                message: messageInput.value.trim()
+            };
+
+            const savedSuccessfully = writeStorage(
+                CONTACT_STORAGE_KEY,
+                messageData
+            );
+
+            if (!savedSuccessfully) {
+                formStatus.textContent =
+                    "Your browser could not save the message.";
+
+                savedMessage.textContent = "";
+                return;
+            }
+
+            formStatus.textContent =
+                "Your form is complete.";
+
+            savedMessage.textContent =
+                "Your message has been saved in this browser. It has not been sent.";
+
+            contactForm.reset();
+
+            fields.forEach(field => {
+                field.error.textContent = "";
+                field.input.removeAttribute("aria-invalid");
+            });
+        });
+    }
+
+    // Run page setup
+    setupProductListing();
+    setupContactForm();
 });

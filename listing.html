@@ -17,55 +17,80 @@
         <h1>Welcome to Mäkelän Farm Shop</h1>
     </header>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="listing.html">Products</a></li>
+            <li><a href="listing.html" aria-current="page">Products</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
 
     <main>
 
-        <p>Discover our selection of fresh produce and farm products.</p>
+        <h2>Our Products</h2>
+
+        <p>
+            Discover our selection of fresh produce and farm products.
+        </p>
 
         <!-- Search products -->
-        <section>
-            <h2>Find Products</h2>
+        <section aria-labelledby="search-heading">
+            <h2 id="search-heading">Find Products</h2>
 
-            <label for="product-search">Search:</label>
+            <label for="product-search">Search products:</label>
+
             <input
                 type="search"
                 id="product-search"
+                name="product-search"
                 placeholder="Search products..."
+                autocomplete="off"
             >
         </section>
 
         <!-- Filter products -->
-        <section>
-            <h2>Filter Products</h2>
+        <section aria-labelledby="filter-heading">
+            <h2 id="filter-heading">Filter Products</h2>
 
-            <button type="button" data-filter="all"
-                aria-pressed="true">All</button>
+            <div class="filter-buttons">
+                <button
+                    type="button"
+                    data-filter="all"
+                    aria-pressed="true">
+                    All
+                </button>
 
-            <button type="button" data-filter="fresh"
-                aria-pressed="false">Fresh Products</button>
+                <button
+                    type="button"
+                    data-filter="fresh"
+                    aria-pressed="false">
+                    Fresh Products
+                </button>
 
-            <button type="button" data-filter="farm"
-                aria-pressed="false">Farm Products</button>
+                <button
+                    type="button"
+                    data-filter="farm"
+                    aria-pressed="false">
+                    Farm Products
+                </button>
 
-            <button type="button" data-filter="offers"
-                aria-pressed="false">Special Offers</button>
+                <button
+                    type="button"
+                    data-filter="offers"
+                    aria-pressed="false">
+                    Special Offers
+                </button>
+            </div>
         </section>
 
         <!-- Sort products -->
-        <section>
-            <h2>Sort Products</h2>
+        <section aria-labelledby="sort-heading">
+            <h2 id="sort-heading">Sort Products</h2>
 
             <label for="sort-products">Sort by:</label>
 
-            <select id="sort-products">
+            <select id="sort-products" name="sort-products">
                 <option value="name-asc">Name (A-Z)</option>
                 <option value="name-desc">Name (Z-A)</option>
                 <option value="price-asc">Price (Low to High)</option>
@@ -73,13 +98,20 @@
             </select>
         </section>
 
-        <!-- Status message -->
-        <p id="product-status" aria-live="polite">
-            Loading the menu…
+        <!-- Accessible status message -->
+        <p
+            id="product-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true">
+            Loading the menu...
         </p>
 
         <!-- Products loaded from the API -->
-        <section class="product-list" aria-busy="true">
+        <section
+            class="product-list"
+            aria-label="Available farm products"
+            aria-busy="true">
         </section>
 
     </main>
@@ -90,3 +122,4 @@
 
 </body>
 </html>
+

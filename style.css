@@ -175,11 +175,9 @@ footer {
 
 /* =========================
    MOBILE LAYOUT
-   360px - 600px
 ========================= */
 
 @media (max-width: 600px) {
-
     header {
         padding: 2rem 1rem;
     }
@@ -227,7 +225,6 @@ footer {
 ========================= */
 
 @media (max-width: 380px) {
-
     header h1 {
         font-size: 1.5rem;
     }
@@ -251,7 +248,6 @@ footer {
 ========================= */
 
 @media (min-width: 601px) and (max-width: 899px) {
-
     main {
         width: 90%;
         padding: 2rem;
@@ -268,11 +264,9 @@ footer {
 
 /* =========================
    DESKTOP LAYOUT
-   900px and above
 ========================= */
 
 @media (min-width: 900px) {
-
     header {
         padding: 4rem 2rem;
     }
@@ -315,8 +309,8 @@ footer {
    DARK MODE
 ========================= */
 
-@media (prefers-color-scheme: dark) {
 
+@media (prefers-color-scheme: dark) {
     :root {
         --background: #182A28;
         --surface: #263B38;
@@ -333,8 +327,11 @@ footer {
         background: var(--surface);
     }
 
-    h2 {
-        color: #F2C14E;
+    /* Accessible heading contrast */
+    main h2,
+    #customer-details h2,
+    main section h2 {
+        color: #F8F3E8;
     }
 
     nav {
@@ -380,6 +377,10 @@ footer {
     .product-card h3 {
         color: #245B55;
     }
+
+    .error-message {
+        color: #FFB4AB;
+    }
 }
 
 /* =========================
@@ -388,8 +389,7 @@ footer {
 
 .product-list {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.5rem;
     margin-top: 1.5rem;
     background: transparent;
@@ -430,4 +430,30 @@ footer {
 #product-status {
     font-weight: bold;
     margin-top: 1rem;
+}
+
+/* =========================
+   FORM ACCESSIBILITY
+========================= */
+
+.error-message {
+    color: #A12622;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
 }
