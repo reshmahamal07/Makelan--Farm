@@ -123,3 +123,17 @@ npm run preview    # serves dist/ at http://localhost:4173
 
 Don't open `dist/index.html` by double-clicking: like modules in Lecture 8,
 it needs to be served. Publishing comes on Thursday.
+
+## Client change (follow-up letter)
+
+The client asked for one change to the site: the product listing should be
+filterable by category. Implemented in the React app:
+
+- `src/App.tsx` — `filter` state (`useState`), derived `categories` and
+  `visibleProducts`, and the filter buttons with `onClick`.
+- `src/components/ProductCard.tsx` — unchanged rendering; the filtered
+  list is passed through it.
+- `src/style.css` — `.filters` / `.filters button.active` styling.
+
+If the client letter specifies a different change, update this section
+and the corresponding code.
