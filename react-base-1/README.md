@@ -126,14 +126,15 @@ it needs to be served. Publishing comes on Thursday.
 
 ## Client change (follow-up letter)
 
-The client asked for one change to the site: the product listing should be
-filterable by category. Implemented in the React app:
+The client asked for one change to the site: visitors should see which
+products are running out. The course API now provides a `stock_low` field
+for this.
 
-- `src/App.tsx` — `filter` state (`useState`), derived `categories` and
-  `visibleProducts`, and the filter buttons with `onClick`.
-- `src/components/ProductCard.tsx` — unchanged rendering; the filtered
-  list is passed through it.
-- `src/style.css` — `.filters` / `.filters button.active` styling.
+Implemented in:
 
-If the client letter specifies a different change, update this section
-and the corresponding code.
+- `src/types.ts` — `Product` type includes `stock_low?: boolean`.
+- `src/components/ProductCard.tsx` — shows a "Limited stock" line when
+  `product.stock_low === true`.
+- `src/App.tsx` — the category filter (events + state) is a separate,
+  supporting feature of the listing.
+
