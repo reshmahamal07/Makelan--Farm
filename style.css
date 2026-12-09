@@ -327,11 +327,18 @@ footer {
         background: var(--surface);
     }
 
-    /* Accessible heading contrast */
+    /* Accessible heading contrast: light sand panels keep dark headings */
+    main > section,
+    main section,
+    .hero {
+        background: #FCE5C8;
+    }
+
     main h2,
+    main section h2,
     #customer-details h2,
-    main section h2 {
-        color: #F8F3E8;
+    .hero h2 {
+        color: #173F3A;
     }
 
     nav {
