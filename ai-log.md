@@ -71,3 +71,17 @@ The AI was used to implement the product data using the API, displaying customer
 Additionally, I implemented the missing product information, formatting the price in euros, and retrying the request on 429 response from the server.
 
 I tested the product listing, searching, filtering, and sorting in the browser. Additionally, I tested the slow API response and then the product listing after it.
+
+## 10. Working on E5
+I used AI to help me with the visual design and planning required for E5. I asked for suggestions on how to create a moodboard that fits the "Mäkelän Farm Shop" brand, focusing on natural colors, clean typography, and a welcoming layout. 
+
+The AI helped me organize my thoughts into the `moodboard.md` file. It also helped me check that my design choices matched the farm's brand identity and the requirements of the assignment. I used this feedback to finalize the look and feel of the website before moving on to the final project.
+
+## 11. Live Task (Customer Reviews)
+For the 60-minute live task, I needed to add a customer reviews section to the front page (`index.html`) without breaking my listing page. 
+
+I used AI to help me write the `reviews.js` file. It guided me on using `textContent` instead of `innerHTML` so that special characters like the `&` sign would display exactly as the API sent them, and so that the names would safely show "Anonymous" if left blank. 
+
+The AI also helped me figure out how to use `localStorage` to remember the 4-5 star filter across page reloads, and how to apply that filter correctly after new reviews are fetched from the server. 
+
+Finally, when I got stuck with a Git error during the push (because Windows doesn't allow tags that only differ by uppercase/lowercase, like `E5` and `e5`), the AI guided me on how to run `git pull`, finish the merge, and successfully push my `live` tag to GitHub.
