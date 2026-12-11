@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,6 +9,8 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
+    <!-- 1. Added reviews.js script -->
+    <script src="reviews.js" defer></script>
 </head>
 
 <body>
@@ -66,6 +67,20 @@
 
             <a href="listing/">Explore Our Products</a>
 
+        </section>
+
+        <!-- 2. Added Reviews Section -->
+        <section id="reviews">
+            <h2>Customer Reviews</h2>
+            
+            <label>
+                <input type="checkbox" id="filter-4-5">
+                Show only 4-5 star reviews
+            </label>
+
+            <ul id="review-list">
+                <!-- Reviews will load here via reviews.js -->
+            </ul>
         </section>
 
     </main>
