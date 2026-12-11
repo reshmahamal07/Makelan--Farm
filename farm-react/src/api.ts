@@ -15,6 +15,7 @@ export class ApiError extends Error {
 export async function fetchProducts(cursor: string | null = null) {
   const url = new URL(`${API_URL}/items`);
   url.searchParams.set("customer", CUSTOMER_NUMBER);
+
   if (cursor) {
     url.searchParams.set("cursor", cursor);
   }

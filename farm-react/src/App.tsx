@@ -14,6 +14,7 @@ export default function App() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
+    refetch, // <-- Added this
   } = useInfiniteQuery({
     queryKey: ['products'],
     queryFn: ({ pageParam }) => fetchProducts(pageParam),
@@ -55,9 +56,12 @@ export default function App() {
         )}
 
         {isError && (
-          <p className="status error">
-            Products could not be loaded. Check your connection.
-          </p>
+          <div className="status error">
+            <p>Products could not be loaded. Check your connection.</p>
+            <button type="button" onClick={() => refetch()}>
+              Try again
+            </button>
+          </div>
         )}
 
         <div className="product-list">
