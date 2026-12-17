@@ -1,4 +1,4 @@
-
+import { Link } from 'react-router-dom';
 import type { Product } from '../types';
 
 type ProductCardProps = {
@@ -20,7 +20,9 @@ function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className="product-card">
-      <h3>{product.name || 'Unnamed product'}</h3>
+      <Link to={`/item/${encodeURIComponent(product.name || 'Unnamed product')}`}>
+        <h3>{product.name || 'Unnamed product'}</h3>
+      </Link>
 
       {product.image && (
         <img
