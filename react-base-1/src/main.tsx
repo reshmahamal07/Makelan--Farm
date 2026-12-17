@@ -1,13 +1,32 @@
-// The start of the app. You don't need to change this file today.
-// It loads the café's styles and tells React to draw <App /> inside <div id="root">.
-
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './style.css'
 import App from './App.tsx'
+import { RetryAfterError } from './api'
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (failureCount, error) => {
+        if (failureCount >= 4) return false
+        if (error instanceof RetryAfterError) return true
+        return failureCount < 2
+      },
+      retryDelay: (attemptIndex, error) => {
+        if (error instanceof RetryAfterError) {
+          return error.retryAfterMs
+        }
+        return Math.min(1000 * 2 ** attemptIndex, 30000)
+      },
+    },
+  },
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
   </StrictMode>,
 )
