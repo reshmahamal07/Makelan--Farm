@@ -3,32 +3,55 @@ import type { Product } from './types';
 const API_URL = 'https://vectorsigma.org/briefer/api/v1';
 const CUSTOMER_NUMBER = '1';
 
-export async function fetchProducts(): Promise<Product[]> {
+export type ProductsPage = {
+  items: Product[];
+  nextCursor: string | null;
+};
+
+export class RetryAfterError extends Error {
+  retryAfterMs: number;
+
+  constructor(message: string, retryAfterMs: number) {
+    super(message);
+    this.name = 'RetryAfterError';
+    this.retryAfterMs = retryAfterMs;
+  }
+}
+
+export async function fetchProducts(cursor?: string): Promise<ProductsPage> {
   const url = new URL(`${API_URL}/items`);
   url.searchParams.set('customer', CUSTOMER_NUMBER);
-
-  const maxAttempts = 4;
-
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const response = await fetch(url.toString());
-
-    // Retry on 429 (Too Many Requests)
-    if (response.status === 429 && attempt < maxAttempts) {
-      const retryAfterHeader = response.headers.get('Retry-After');
-      const retryAfterSeconds = retryAfterHeader ? Number(retryAfterHeader) : 1;
-      const waitMs = (Number.isFinite(retryAfterSeconds) ? retryAfterSeconds : 1) * 1000;
-
-      await new Promise((resolve) => setTimeout(resolve, waitMs));
-      continue;
-    }
-
-    if (!response.ok) {
-      throw new Error(`Could not load products (${response.status})`);
-    }
-
-    const data = await response.json();
-    return Array.isArray(data.items) ? data.items : [];
+  if (cursor) {
+    url.searchParams.set('cursor', cursor);
   }
 
-  throw new Error('Could not load products (429)');
+  const response = await fetch(url.toString());
+
+  // On 429, throw a special error that includes Retry-After (in ms)
+  if (response.status === 429) {
+    const retryAfterHeader = response.headers.get('Retry-After');
+    const retryAfterSeconds = retryAfterHeader ? Number(retryAfterHeader) : 1;
+    const retryAfterMs =
+      (Number.isFinite(retryAfterSeconds) ? retryAfterSeconds : 1) * 1000;
+    throw new RetryAfterError('Rate limited (429)', retryAfterMs);
+  }
+
+  if (!response.ok) {
+    throw new Error(`Could not load products (${response.status})`);
+  }
+
+  const data = await response.json();
+
+  // Support common pagination shapes
+  const nextCursor: string | null =
+    data.nextCursor ??
+    data.next_cursor ??
+    data.next ??
+    data.cursor ??
+    null;
+
+  return {
+    items: Array.isArray(data.items) ? data.items : [],
+    nextCursor,
+  };
 }
