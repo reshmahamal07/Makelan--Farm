@@ -9,4 +9,8 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  build: {
+    outDir: '../listing',
+    emptyOutDir: true,
+  },
 })
