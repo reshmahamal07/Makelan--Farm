@@ -9,13 +9,13 @@ async function loadReviews() {
 
     try {
         const response = await fetch(API_URL);
-        
-        // If the server fails (like the &simulate=500 test), throw an error
+
+        // If the server fails, throw an error
         if (!response.ok) throw new Error("API failed");
-        
+
         const data = await response.json();
         renderReviews(data.items || []);
-        
+
     } catch (error) {
         // If API is down, leave #reviews empty so the rest of the page works
         list.innerHTML = "";
@@ -29,7 +29,7 @@ function renderReviews(items) {
 
     for (const item of items) {
         const li = document.createElement("li");
-        
+
         // Required attributes for the checker
         li.dataset.id = item.id;
         li.dataset.rating = item.rating;
@@ -58,7 +58,7 @@ function renderReviews(items) {
 
         list.appendChild(li);
     }
-    
+
     // Apply the filter after rendering (this makes sure new reviews follow the rule)
     applyFilter();
 }
