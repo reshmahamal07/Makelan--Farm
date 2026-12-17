@@ -14,7 +14,7 @@ function ItemDetail() {
       try {
         const data = await fetchProducts();
         const decodedName = decodeURIComponent(name || '');
-        const found = data.find(
+        const found = data.items.find(
           (p) => (p.name || '').toLowerCase() === decodedName.toLowerCase()
         );
         setProduct(found ?? null);
@@ -35,20 +35,13 @@ function ItemDetail() {
 
       {loading && <p>Loading product...</p>}
       {error && <p role="alert">{error}</p>}
-
-      {!loading && !error && !product && (
-        <p>Product not found.</p>
-      )}
+      {!loading && !error && !product && <p>Product not found.</p>}
 
       {!loading && !error && product && (
         <article className="product-card">
           <h1>{product.name}</h1>
           {product.image && (
-            <img
-              src={product.image}
-              alt={product.name}
-              loading="lazy"
-            />
+            <img src={product.image} alt={product.name} loading="lazy" />
           )}
           {product.category && <p>Category: {product.category}</p>}
           {product.price !== null && product.price !== undefined && (
