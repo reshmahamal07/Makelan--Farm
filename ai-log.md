@@ -85,3 +85,19 @@ I used AI to help me write the `reviews.js` file. It guided me on using `textCon
 The AI also helped me figure out how to use `localStorage` to remember the 4-5 star filter across page reloads, and how to apply that filter correctly after new reviews are fetched from the server. 
 
 Finally, when I got stuck with a Git error during the push (because Windows doesn't allow tags that only differ by uppercase/lowercase, like `E5` and `e5`), the AI guided me on how to run `git pull`, finish the merge, and successfully push my `live` tag to GitHub.
+
+## 12. Working on E6 (TanStack Query, pagination, peer reports)
+
+I used AI to help me refactor the React listing to use TanStack Query (`useInfiniteQuery`) instead of `useEffect` for fetching products.
+
+The AI helped me write the retry logic for 429 responses: read the `Retry-After` header, wait the correct time, and try again. It also helped me with cursor pagination so the app can load all products when the API returns them in smaller pages.
+
+For the three peer reports, I wrote the usability observations myself based on the sites I tested, and AI helped me format them into the required structure (first look, tasks, findings, what went well) for `peer/t9le4pamyz.md`, `peer/pl6pgxwtch.md` and `peer/lwnzjxhtix.md`.
+
+## 13. Final return work
+
+For the final return, I used AI to help write `handover.md` in the format the course asks for: what changed from `plan.md`, what the user tests showed with commit links, and known issues/next steps.
+
+I also used AI to fix build errors when adding `@tanstack/react-query` (lock file mismatch in the GitHub Actions workflow) and to add explicit TypeScript types to `useInfiniteQuery` parameters so `tsc -b` passed.
+
+I checked the live site after each change and confirmed the listing, search, item routes, 404 page and reviews were still working.
