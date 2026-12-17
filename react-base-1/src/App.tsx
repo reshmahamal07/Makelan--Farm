@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { HashRouter, Routes, Route } from 'react-router-dom';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import type { Product } from './types';
 import { fetchProducts } from './api';
 import ProductCard from './components/ProductCard';
@@ -7,26 +8,26 @@ import ItemDetail from './ItemDetail';
 import NotFound from './NotFound';
 
 function Listing() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
 
-  useEffect(() => {
-    async function loadProducts() {
-      try {
-        const data = await fetchProducts();
-        setProducts(data);
-      } catch {
-        setError('Products could not be loaded. Please try again.');
-      } finally {
-        setLoading(false);
-      }
-    }
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
+    queryKey: ['products'],
+    queryFn: ({ pageParam }) => fetchProducts(pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+    staleTime: 5 * 60 * 1000, // 5 minutes -> avoids refetching list when returning from item
+  });
 
-    loadProducts();
-  }, []);
+  const products: Product[] = data?.pages.flatMap((p) => p.items) ?? [];
 
   const categories = [
     'all',
@@ -73,23 +74,40 @@ function Listing() {
           ))}
         </div>
 
-        {loading && <p>Loading products...</p>}
+        {isLoading && <p>Loading products...</p>}
 
-        {error && <p role="alert">{error}</p>}
+        {isError && (
+          <p role="alert">
+            Products could not be loaded. Please try again.
+            {error instanceof Error ? ` (${error.message})` : ''}
+          </p>
+        )}
 
-        {!loading && !error && visibleProducts.length === 0 && (
+        {!isLoading && !isError && visibleProducts.length === 0 && (
           <p>No products are currently available.</p>
         )}
 
-        {!loading && !error && visibleProducts.length > 0 && (
-          <div className="product-list">
-            {visibleProducts.map((product, index) => (
-              <ProductCard
-                key={`${product.name}-${index}`}
-                product={product}
-              />
-            ))}
-          </div>
+        {!isLoading && !isError && visibleProducts.length > 0 && (
+          <>
+            <div className="product-list">
+              {visibleProducts.map((product, index) => (
+                <ProductCard
+                  key={`${product.name}-${index}`}
+                  product={product}
+                />
+              ))}
+            </div>
+
+            {hasNextPage && (
+              <button
+                type="button"
+                onClick={() => fetchNextPage()}
+                disabled={isFetchingNextPage}
+              >
+                {isFetchingNextPage ? 'Loading more...' : 'Show more'}
+              </button>
+            )}
+          </>
         )}
       </section>
 
