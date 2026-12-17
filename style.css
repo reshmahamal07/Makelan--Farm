@@ -513,3 +513,27 @@ button {
         color: #F8F3E8; /* Light cream text for dark mode */
     }
 }
+
+/* =========================
+   GRADE5: IntersectionObserver fade-in for reviews
+========================= */
+
+#reviews {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#reviews.reviews-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* If user prefers reduced motion, skip animation */
+@media (prefers-reduced-motion: reduce) {
+    #reviews {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
