@@ -42,13 +42,19 @@ export async function fetchProducts(cursor?: string): Promise<ProductsPage> {
 
   const data = await response.json();
 
-  // Support common pagination shapes
-  const nextCursor: string | null =
-    data.nextCursor ??
-    data.next_cursor ??
-    data.next ??
-    data.cursor ??
-    null;
+  // Support common pagination shapes:
+  // If `next` is a full URL or path containing `cursor=...`, extract the cursor value.
+  let nextCursor: string | null = null;
+  const rawNext = data.nextCursor ?? data.next_cursor ?? data.next ?? null;
+
+  if (typeof rawNext === 'string' && rawNext.length > 0) {
+    try {
+      const parsed = new URL(rawNext, 'https://vectorsigma.org');
+      nextCursor = parsed.searchParams.get('cursor') ?? rawNext;
+    } catch {
+      nextCursor = rawNext;
+    }
+  }
 
   return {
     items: Array.isArray(data.items) ? data.items : [],
