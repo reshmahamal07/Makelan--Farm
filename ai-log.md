@@ -101,3 +101,11 @@ For the final return, I used AI to help write `handover.md` in the format the co
 I also used AI to fix build errors when adding `@tanstack/react-query` (lock file mismatch in the GitHub Actions workflow) and to add explicit TypeScript types to `useInfiniteQuery` parameters so `tsc -b` passed.
 
 I checked the live site after each change and confirmed the listing, search, item routes, 404 page and reviews were still working.
+
+## 14. Grade 5 extra: IntersectionObserver
+
+I chose to learn the IntersectionObserver API on my own for the grade 5 extra. I asked AI to help me write a small script (`observer.js`) that watches the `#reviews` section and adds a CSS class when it scrolls into view.
+
+The AI also helped me add the fade-in CSS to the bottom of `style.css` and make sure it works without the API and respects `prefers-reduced-motion`.
+
+I tested that the reviews still show if JavaScript or IntersectionObserver is unavailable.
