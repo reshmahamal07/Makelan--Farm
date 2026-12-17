@@ -9,18 +9,15 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
-    <!-- 1. Added reviews.js script -->
     <script src="reviews.js" defer></script>
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header>
         <h1>Welcome to Mäkelän Farm Shop</h1>
     </header>
 
-    <!-- NAVIGATION -->
     <nav>
         <ul>
             <li><a href="index.html">Home</a></li>
@@ -29,17 +26,14 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
 
-        <!-- E3 KEYBOARD ACCESSIBLE POPOVER -->
         <button
             type="button"
-            popovertarget="farm-menu"
-            aria-label="Open farm menu">
+            popovertarget="farm-menu">
             Explore Menu ☰
         </button>
 
-      <div id="farm-menu" popover>
-  <h2>Explore Our Farm</h2>
-
+        <div id="farm-menu" popover>
+            <h2>Explore Our Farm</h2>
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About Us</a></li>
@@ -49,43 +43,32 @@
         </div>
     </nav>
 
-    <!-- MAIN CONTENT -->
     <main>
 
         <section class="hero">
-
             <h2>Fresh from Our Farm to Your Table</h2>
-
             <img
                 src="images/farm.jpg"
                 alt="Fresh vegetables at a Finnish farm">
-
             <p>
                 Discover fresh produce, local flavours
                 and homemade farm products.
             </p>
-
             <a href="listing/">Explore Our Products</a>
-
         </section>
 
-        <!-- 2. Added Reviews Section -->
         <section id="reviews">
             <h2>Customer Reviews</h2>
-            
             <label>
                 <input type="checkbox" id="filter-4-5">
                 Show only 4-5 star reviews
             </label>
-
             <ul id="review-list">
-                <!-- Reviews will load here via reviews.js -->
             </ul>
         </section>
 
     </main>
 
-    <!-- FOOTER -->
     <footer>
         <p>Copyright 2026 Mäkelän Farm Shop</p>
     </footer>
