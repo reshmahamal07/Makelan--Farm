@@ -21,10 +21,12 @@ function Listing() {
     isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ['products'],
-    queryFn: ({ pageParam }) => fetchProducts(pageParam),
+    queryFn: ({ pageParam }: { pageParam: string | undefined }) =>
+      fetchProducts(pageParam),
     initialPageParam: undefined as string | undefined,
-    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
-    staleTime: 5 * 60 * 1000, // 5 minutes -> avoids refetching list when returning from item
+    getNextPageParam: (lastPage: { nextCursor: string | null }) =>
+      lastPage.nextCursor ?? undefined,
+    staleTime: 5 * 60 * 1000,
   });
 
   const products: Product[] = data?.pages.flatMap((p) => p.items) ?? [];
