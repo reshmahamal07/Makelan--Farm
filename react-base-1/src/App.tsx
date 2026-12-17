@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import type { Product } from './types';
 import { fetchProducts } from './api';
 import ProductCard from './components/ProductCard';
+import ItemDetail from './ItemDetail';
+import NotFound from './NotFound';
 
-function App() {
+function Listing() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     async function loadProducts() {
@@ -29,10 +33,13 @@ function App() {
     ...new Set(products.map((p) => p.category).filter(Boolean)),
   ] as string[];
 
-  const visibleProducts =
-    filter === 'all'
-      ? products
-      : products.filter((p) => p.category === filter);
+  const visibleProducts = products.filter((p) => {
+    const matchesCategory = filter === 'all' || p.category === filter;
+    const matchesSearch =
+      search.trim() === '' ||
+      (p.name || '').toLowerCase().includes(search.trim().toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <main>
@@ -43,6 +50,16 @@ function App() {
 
       <section>
         <h2>Our Products</h2>
+
+        <label>
+          Search products
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by name..."
+          />
+        </label>
 
         <div className="filters">
           {categories.map((cat) => (
@@ -80,6 +97,18 @@ function App() {
         <p>Mäkelän Farm Shop</p>
       </footer>
     </main>
+  );
+}
+
+function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<Listing />} />
+        <Route path="/item/:name" element={<ItemDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </HashRouter>
   );
 }
 
